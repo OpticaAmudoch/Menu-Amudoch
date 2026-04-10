@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.Mu.Do.Ch. – Directorio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+@import "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap";
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#e5ddd5 url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c5b9ae' fill-opacity='0.18'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");display:flex;justify-content:center;min-height:100vh;font-family:'IBM Plex Sans',sans-serif}
+.app-root{background:#e5ddd5 url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c5b9ae' fill-opacity='0.18'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");display:flex;flex-direction:column;width:100%;max-width:480px;min-height:100vh}
+.header{background:#075e54;padding:12px 16px 10px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.header-inner{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.logo-wrap{display:flex;align-items:center;gap:12px}
+.logo-icon{background:#128c7e;border:2px solid rgba(255,255,255,.2);border-radius:50%;width:44px;height:44px;display:flex;justify-content:center;align-items:center;flex-shrink:0}
+.company-name{color:#fff;font-size:17px;font-weight:700;letter-spacing:.02em}
+.company-sub{color:rgba(255,255,255,.65);font-size:11px;margin-top:1px}
+.online-badge{color:#9de0c5;font-size:12px;display:flex;align-items:center;gap:5px;flex-shrink:0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#25d366;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.search-wrap{background:rgba(255,255,255,.15);border-radius:20px;display:flex;align-items:center;gap:8px;padding:6px 12px;margin-bottom:10px}
+.search-icon{font-size:14px;opacity:.8}
+.search-input{flex:1;background:none;border:none;outline:none;color:#fff;font-family:inherit;font-size:14px}
+.search-input::placeholder{color:rgba(255,255,255,.55)}
+.search-clear{background:none;border:none;color:rgba(255,255,255,.7);cursor:pointer;font-size:14px;padding:0}
+.group-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.group-tab{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:14px;color:rgba(255,255,255,.8);cursor:pointer;font-family:inherit;font-size:12px;font-weight:500;padding:4px 12px;transition:all .15s}
+.group-tab:hover{background:rgba(255,255,255,.25)}
+.group-tab.active{background:#25d366;border-color:#25d366;color:#fff}
+.chat-area{flex:1;display:flex;flex-direction:column;gap:10px;padding:16px 12px}
+.bubble{border-radius:8px;max-width:90%;padding:10px 12px 24px;font-size:14px;line-height:1.5;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.13);animation:fadeUp .22s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.bubble-received{background:#fff;color:#333;border-top-left-radius:0;align-self:flex-start}
+.bubble-received::before{content:"";position:absolute;top:0;left:-8px;border-top:0 solid transparent;border-bottom:8px solid transparent;border-right:8px solid #fff}
+.bubble-sent{background:#dcf8c6;color:#222;border-top-right-radius:0;align-self:flex-end}
+.bubble-sent::after{content:"";position:absolute;top:0;right:-8px;border-top:0 solid transparent;border-bottom:8px solid transparent;border-left:8px solid #dcf8c6}
+.bubble-time{position:absolute;bottom:5px;right:10px;font-size:10px;color:#999}
+.bubble-emoji{font-size:18px;display:block;margin-bottom:4px}
+.sectors-bubble{max-width:98%}
+.group-section{margin-bottom:12px}
+.group-section:last-child{margin-bottom:0}
+.group-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#075e54;border-bottom:2px solid #e0f5ec;padding:0 4px 6px;margin-bottom:6px}
+.sectors-list{display:flex;flex-direction:column;gap:5px}
+.sector-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;background:#f7f7f7;border:1.5px solid #e8e8e8;border-radius:8px;cursor:pointer;text-align:left;font-family:inherit;transition:all .15s}
+.sector-row:hover{background:#edfbf0;border-color:#25d366}
+.sector-row.selected{background:#d4f5d4;border-color:#075e54;box-shadow:0 0 0 2px rgba(7,94,84,.12)}
+.row-icon{font-size:20px;flex-shrink:0}
+.row-info{flex:1;display:flex;flex-direction:column}
+.row-name{font-size:13px;font-weight:600;color:#222;line-height:1.2}
+.row-sub{font-size:11px;color:#888;margin-top:1px}
+.row-number{font-size:12px;font-weight:500;color:#075e54;margin-top:2px}
+.row-arrow{font-size:12px;color:#aaa;flex-shrink:0}
+.sector-row.selected .row-arrow{color:#075e54}
+.no-results{text-align:center;color:#999;font-size:13px;padding:12px 0}
+.detail-bubble{max-width:90%}
+.detail-header{display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid rgba(0,0,0,.08);padding-bottom:10px;margin-bottom:10px}
+.detail-icon{font-size:28px}
+.detail-name{font-size:15px;font-weight:700;color:#075e54}
+.detail-group{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:#888;margin-top:2px}
+.contact-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.contact-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#888}
+.contact-number{font-size:15px;font-weight:700;color:#075e54;letter-spacing:.02em}
+.contact-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn-wa{display:flex;align-items:center;gap:6px;background:#25d366;color:#fff;border:none;border-radius:20px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn-wa:hover{background:#1da851}
+.btn-copy{display:flex;align-items:center;gap:5px;background:#f0f0f0;color:#333;border:1.5px solid #ddd;border-radius:20px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s}
+.btn-copy:hover{background:#e5e5e5}
+.btn-copy.copied{background:#e8fce8;border-color:#25d366;color:#075e54}
+.btn-web{display:flex;align-items:center;gap:6px;background:#075e54;color:#fff;border:none;border-radius:20px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn-web:hover{background:#064a42}
+.btn-social{display:flex;align-items:center;gap:6px;background:#4267B2;color:#fff;border:none;border-radius:20px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn-social.instagram{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.footer{background:#f5f5f5;border-top:1px solid #ddd;padding:10px 16px;text-align:center;color:#999;font-size:11px}
+</style>
+</head>
+<body>
+<div class="app-root">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+            <circle cx="16" cy="16" r="16" fill="#25D366"/>
+            <path d="M22.5 9.5C20.8 7.8 18.5 6.8 16 6.8C10.9 6.8 6.8 10.9 6.8 16C6.8 17.7 7.3 19.4 8.1 20.8L6.7 25.3L11.3 23.9C12.7 24.7 14.3 25.1 16 25.1C21.1 25.1 25.2 21 25.2 15.9C25.2 13.5 24.2 11.2 22.5 9.5ZM16 23.6C14.5 23.6 13 23.2 11.7 22.5L11.4 22.3L8.7 23.1L9.5 20.5L9.3 20.2C8.5 18.9 8.1 17.5 8.1 16C8.1 11.7 11.7 8.2 16 8.2C18.1 8.2 20 9 21.5 10.5C22.9 12 23.8 13.9 23.8 16C23.8 20.3 20.3 23.6 16 23.6ZM20.2 18C19.9 17.8 18.5 17.1 18.3 17.1C18 17 17.9 17 17.7 17.3C17.5 17.6 17 18.2 16.8 18.4C16.6 18.6 16.5 18.6 16.2 18.5C14.6 17.7 13.5 17 12.5 15.2C12.3 14.9 12.6 14.9 12.9 14.3C13 14.1 12.9 13.9 12.9 13.8C12.8 13.6 12.3 12.3 12.1 11.8C11.9 11.3 11.7 11.4 11.5 11.4H11C10.8 11.4 10.5 11.5 10.2 11.8C10 12.1 9.3 12.8 9.3 14.1C9.3 15.4 10.2 16.6 10.4 16.9C10.6 17.1 12.2 19.6 14.7 20.7C16.7 21.6 17.5 21.6 18.5 21.5C19.1 21.4 20.4 20.8 20.7 20.1C21 19.4 21 18.8 20.9 18.7C20.8 18.5 20.5 18.4 20.2 18Z" fill="white"/>
+          </svg>
+        </div>
+        <div>
+          <div class="company-name">A.Mu.Do.Ch.</div>
+          <div class="company-sub">Mutual · Directorio de contactos</div>
+        </div>
+      </div>
+      <div class="online-badge"><span class="dot"></span> En línea</div>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" id="searchInput" placeholder="Buscar sector o ciudad..." oninput="filterContacts()" />
+      <button class="search-clear" id="clearBtn" onclick="clearSearch()" style="display:none">✕</button>
+    </div>
+    <div class="group-tabs" id="groupTabs"></div>
+  </div>
+
+  <!-- CHAT AREA -->
+  <div class="chat-area" id="chatArea">
+    <div class="bubble bubble-received">
+      <span class="bubble-emoji">👋</span>
+      <p>¡Hola! Bienvenido/a a <strong>A.Mu.Do.Ch.</strong> Seleccioná el sector o delegación con la que querés comunicarte.</p>
+      <span class="bubble-time">hoy</span>
+    </div>
+    <div class="bubble bubble-received sectors-bubble" id="sectorsBubble">
+      <!-- filled by JS -->
+      <span class="bubble-time">hoy</span>
+    </div>
+    <div class="bubble bubble-received" id="detailBubble" style="display:none">
+      <!-- filled by JS -->
+      <span class="bubble-time">hoy</span>
+    </div>
+    <div class="bubble bubble-received">
+      <p>Tocá cualquier contacto para ver su número y comunicarte directamente. 💬</p>
+      <span class="bubble-time">hoy</span>
+    </div>
+  </div>
+
+  <div class="footer" id="footerCount">🔒 A.Mu.Do.Ch. · cargando…</div>
+</div>
+
+<script>
+const CONTACTS = [
+  // ── Casa Central ──
+  {id:1, name:"Administración",      icon:"🏢", group:"Casa Central", wa:"5493624233750",  raw:"+54 9 362 423-3750"},
+  {id:2, name:"Ayudas Económicas",   icon:"💰", group:"Casa Central", wa:"5493624501505",  raw:"+54 9 362 450-1505"},
+  {id:3, name:"Contabilidad",        icon:"📊", group:"Casa Central", wa:"5493624314555",  raw:"+54 9 362 431-4555"},
+  {id:4, name:"Electrodomésticos",   icon:"🛒", group:"Casa Central", wa:"5493624358803",  raw:"+54 9 362 435-8803"},
+  {id:5, name:"Farmacia",            icon:"💊", group:"Casa Central", wa:"5493624735149",  raw:"+54 9 362 473-5149"},
+  {id:6, name:"Óptica",              icon:"👓", group:"Casa Central", wa:"5493624501501",  raw:"+54 9 362 450-1501"},
+  {id:50, name:"Indumentaria",       icon:"👗", group:"Casa Central", wa:"5493624313636",  raw:"+54 9 362 431-3636"},
+  // ── Radio ──
+  {id:7, name:"Radio Amudoch FM 99.5", icon:"📻", group:"Radio", wa:"5493624314514", raw:"362 431-4514"},
+  // ── Farmacias ──
+  {id:8, name:"Farmacia Sáenz Peña", icon:"💊", group:"Farmacias", wa:"5493625233404", raw:"+54 9 362 5233-3404"},
+  {id:9, name:"Farmacia Taco Pozo",  icon:"💊", group:"Farmacias", wa:"5493787467552", raw:"+54 9 378 746-7552"},
+  // ── Ópticas ──
+  {id:10, name:"Óptica Sáenz Peña",  icon:"👓", group:"Ópticas", wa:"5493624233388", raw:"+54 9 362 423-3388"},
+  {id:11, name:"Óptica San Martín",  icon:"👓", group:"Ópticas", wa:"5493725630001", raw:"+54 9 372 563-0001"},
+  {id:12, name:"Óptica Las Breñas",  icon:"👓", group:"Ópticas", wa:"5493731680020", raw:"+54 9 373 168-0020"},
+  {id:13, name:"Óptica Villa Ángela",icon:"👓", group:"Ópticas", wa:"5493735658440", raw:"+54 9 373 5658-440"},
+  {id:14, name:"Óptica J.J. Castelli",icon:"👓",group:"Ópticas", wa:"5493644616880", raw:"+54 9 364 461-6880"},
+  // ── Alojamiento ──
+  {id:15, name:"Buenos Aires",       icon:"🏙️", group:"Alojamiento", wa:"5401158255743",  raw:"011-5825-5743"},
+  {id:16, name:"Mar del Plata",      icon:"🌊", group:"Alojamiento", wa:"5402231553530",  raw:"0223-155353064"},
+  {id:17, name:"Sáenz Peña",         icon:"🏨", group:"Alojamiento", wa:"5493624941272",  raw:"362 494-1272"},
+  {id:18, name:"Gral. San Martín",   icon:"🏨", group:"Alojamiento", wa:"5493644550143",  raw:"364 455-0143"},
+  {id:19, name:"Villa Berthet",      icon:"🏨", group:"Alojamiento", wa:"5493644600549",  raw:"364 460-0549"},
+  {id:20, name:"Juan José Castelli", icon:"🏨", group:"Alojamiento", wa:"5493644160222",  raw:"364 416-0222"},
+  {id:21, name:"Taco Pozo (Cabañas)",icon:"🏕️", group:"Alojamiento", wa:"5493644890250",  raw:"364 489-0250"},
+  {id:22, name:"Turismo",            icon:"✈️", group:"Alojamiento", wa:"5493624501503",  raw:"362 450-1503"},
+  // ── Delegaciones ──
+  {id:23, name:"Colonias Unidas",    icon:"📍", group:"Delegaciones y Filiales", wa:"5493624941925", raw:"362 494-1925"},
+  {id:24, name:"Charata",            icon:"📍", group:"Delegaciones y Filiales", wa:"5493644550140", raw:"364 455-0140"},
+  {id:25, name:"El Sauzalito",       icon:"📍", group:"Delegaciones y Filiales", wa:"5493644534667", raw:"364 453-4667"},
+  {id:26, name:"General Pinedo",     icon:"📍", group:"Delegaciones y Filiales", wa:"5493644600546", raw:"364 460-0546"},
+  {id:27, name:"General San Martín", icon:"📍", group:"Delegaciones y Filiales", wa:"5493644550143", raw:"364 455-0143"},
+  {id:28, name:"Hermoso Campo",      icon:"📍", group:"Delegaciones y Filiales", wa:"5493644550866", raw:"364 455-0866"},
+  {id:29, name:"J.J. Castelli",      icon:"📍", group:"Delegaciones y Filiales", wa:"5493644550142", raw:"364 455-0142"},
+  {id:30, name:"Las Breñas",         icon:"📍", group:"Delegaciones y Filiales", wa:"5493644550139", raw:"364 455-0139"},
+  {id:31, name:"La Leonesa",         icon:"📍", group:"Delegaciones y Filiales", wa:"5493624359987", raw:"362 435-9987"},
+  {id:32, name:"Machagay",           icon:"📍", group:"Delegaciones y Filiales", wa:"5493624395164", raw:"362 439-5164"},
+  {id:33, name:"M. Nueva Pompeya",   icon:"📍", group:"Delegaciones y Filiales", wa:"5493624737019", raw:"362 473-7019"},
+  {id:34, name:"Pampa del Indio",    icon:"📍", group:"Delegaciones y Filiales", wa:"5493725510048", raw:"372 551-0048"},
+  {id:35, name:"Pampa del Infierno", icon:"📍", group:"Delegaciones y Filiales", wa:"5493644550867", raw:"364 455-0867"},
+  {id:36, name:"P. R. Sáenz Peña",   icon:"📍", group:"Delegaciones y Filiales", wa:"5493644550144", raw:"364 455-0144"},
+  {id:37, name:"Quitilipi",          icon:"📍", group:"Delegaciones y Filiales", wa:"5493644550865", raw:"364 455-0865"},
+  {id:38, name:"San Bernardo",       icon:"📍", group:"Delegaciones y Filiales", wa:"5493735510031", raw:"373 551-0031"},
+  {id:39, name:"Santa Sylvina",      icon:"📍", group:"Delegaciones y Filiales", wa:"5493624737017", raw:"362 473-7017"},
+  {id:40, name:"Taco Pozo",          icon:"📍", group:"Delegaciones y Filiales", wa:"5493644550145", raw:"364 455-0145"},
+  {id:41, name:"Tres Isletas",       icon:"📍", group:"Delegaciones y Filiales", wa:"5493644532653", raw:"364 453-2653"},
+  {id:42, name:"Villa Ángela",       icon:"📍", group:"Delegaciones y Filiales", wa:"5493644550141", raw:"364 455-0141"},
+  {id:43, name:"Villa Berthet",      icon:"📍", group:"Delegaciones y Filiales", wa:"5493644600549", raw:"364 460-0549"},
+  {id:44, name:"Villa Río Bermejito",icon:"📍", group:"Delegaciones y Filiales", wa:"5493644510621", raw:"364 451-0621"},
+];
+
+const GROUP_ICONS = {
+  "Casa Central":"🏢",
+  "Radio":"📻",
+  "Farmacias":"💊",
+  "Ópticas":"👓",
+  "Alojamiento":"🏨",
+  "Delegaciones y Filiales":"📍"
+};
+
+const ALL_GROUPS = [...new Set(CONTACTS.map(c => c.group))];
+let activeGroup = null;
+let selectedId = null;
+let copiedId = null;
+
+// Build group tabs
+const tabsEl = document.getElementById('groupTabs');
+function renderTabs() {
+  tabsEl.innerHTML = `<button class="group-tab ${activeGroup===null?'active':''}" onclick="setGroup(null)">Todos</button>`;
+  ALL_GROUPS.forEach(g => {
+    tabsEl.innerHTML += `<button class="group-tab ${activeGroup===g?'active':''}" onclick="setGroup('${g.replace(/'/g,"\\'")}')">
+      ${GROUP_ICONS[g]||'📌'} ${g}
+    </button>`;
+  });
+}
+
+function setGroup(g) {
+  activeGroup = g;
+  selectedId = null;
+  renderTabs();
+  renderSectors();
+  hideDetail();
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('clearBtn').style.display = 'none';
+  renderSectors();
+}
+
+function filterContacts() {
+  const v = document.getElementById('searchInput').value;
+  document.getElementById('clearBtn').style.display = v ? 'block' : 'none';
+  renderSectors();
+}
+
+function getFiltered() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  return CONTACTS.filter(c => {
+    const matchQ = !q || c.name.toLowerCase().includes(q) || c.group.toLowerCase().includes(q) || c.raw.includes(q);
+    const matchG = !activeGroup || c.group === activeGroup;
+    return matchQ && matchG;
+  });
+}
+
+function renderSectors() {
+  const filtered = getFiltered();
+  const bubble = document.getElementById('sectorsBubble');
+
+  if (filtered.length === 0) {
+    bubble.innerHTML = `<p class="no-results">Sin resultados para "${document.getElementById('searchInput').value}"</p><span class="bubble-time">hoy</span>`;
+    return;
+  }
+
+  const byGroup = {};
+  filtered.forEach(c => {
+    if (!byGroup[c.group]) byGroup[c.group] = [];
+    byGroup[c.group].push(c);
+  });
+
+  let html = '';
+  Object.entries(byGroup).forEach(([g, items]) => {
+    html += `<div class="group-section">
+      <div class="group-label">${GROUP_ICONS[g]||'📌'} ${g}</div>
+      <div class="sectors-list">`;
+    items.forEach(c => {
+      html += `<button class="sector-row${selectedId===c.id?' selected':''}" onclick="selectContact(${c.id})">
+        <span class="row-icon">${c.icon}</span>
+        <div class="row-info">
+          <span class="row-name">${c.name}</span>
+          <span class="row-number">${c.raw}</span>
+        </div>
+        <span class="row-arrow">${selectedId===c.id?'▾':'▸'}</span>
+      </button>`;
+    });
+    html += `</div></div>`;
+  });
+  html += `<span class="bubble-time">hoy</span>`;
+  bubble.innerHTML = html;
+}
+
+function selectContact(id) {
+  if (selectedId === id) {
+    selectedId = null;
+    hideDetail();
+    renderSectors();
+    return;
+  }
+  selectedId = id;
+  renderSectors();
+  const c = CONTACTS.find(x => x.id === id);
+  showDetail(c);
+}
+
+function showDetail(c) {
+  const d = document.getElementById('detailBubble');
+  d.style.display = 'block';
+  d.className = 'bubble bubble-sent detail-bubble';
+  d.innerHTML = `
+    <div class="detail-header">
+      <span class="detail-icon">${c.icon}</span>
+      <div>
+        <div class="detail-name">${c.name}</div>
+        <div class="detail-group">${c.group}</div>
+      </div>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">Número</span>
+      <span class="contact-number">${c.raw}</span>
+    </div>
+    <div class="contact-actions">
+      <a href="https://wa.me/${c.wa}" target="_blank" rel="noopener noreferrer" class="btn-wa">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Abrir chat
+      </a>
+      <button class="btn-copy" id="copyBtn_${c.id}" onclick="copyNumber('${c.raw}', ${c.id})">📋 Copiar</button>
+    </div>
+    <span class="bubble-time">hoy</span>`;
+  d.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function hideDetail() {
+  const d = document.getElementById('detailBubble');
+  d.style.display = 'none';
+  d.innerHTML = '';
+}
+
+function copyNumber(num, id) {
+  navigator.clipboard.writeText(num).then(() => {
+    const btn = document.getElementById('copyBtn_'+id);
+    if (btn) { btn.textContent = '✓ Copiado'; btn.classList.add('copied'); }
+    setTimeout(() => {
+      const btn2 = document.getElementById('copyBtn_'+id);
+      if (btn2) { btn2.textContent = '📋 Copiar'; btn2.classList.remove('copied'); }
+    }, 2000);
+  });
+}
+
+// Render social/web bubble after regular contacts
+function renderExtras() {
+  const area = document.getElementById('chatArea');
+  const extras = document.createElement('div');
+  extras.className = 'bubble bubble-received';
+  extras.style.maxWidth = '92%';
+  extras.innerHTML = `
+    <span class="bubble-emoji">🌐</span>
+    <p style="margin-bottom:10px"><strong>Página web y redes sociales</strong></p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <a href="https://www.amudoch.com" target="_blank" rel="noopener noreferrer" class="btn-web">🌐 www.amudoch.com</a>
+      <a href="https://www.facebook.com/RADIO.AMUDOCH/" target="_blank" rel="noopener noreferrer" class="btn-social">📘 Facebook – Radio Amudoch</a>
+      <a href="https://www.instagram.com/amudoch_/" target="_blank" rel="noopener noreferrer" class="btn-social instagram">📸 Instagram – @amudoch_</a>
+    </div>
+    <span class="bubble-time">hoy</span>`;
+
+  // insert before the last bubble
+  const lastBubble = area.lastElementChild;
+  area.insertBefore(extras, lastBubble);
+}
+
+// Init
+renderTabs();
+renderSectors();
+renderExtras();
+document.getElementById('footerCount').innerHTML = `🔒 A.Mu.Do.Ch. · ${CONTACTS.length} contactos disponibles`;
+</script>
+</body>
+</html>
